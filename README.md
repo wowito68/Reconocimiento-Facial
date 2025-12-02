@@ -181,22 +181,22 @@ La aplicación tiene dos secciones principales:
 
 #### Paso 1: Capturar Foto de Referencia
 
-1. Haz clic en **"▶ Encender Cámara"**
+1. Haz clic en **"Encender Cámara"**
 2. Posiciónate frente a la cámara
-3. Cuando estés listo, haz clic en **"📷 Tomar Foto"**
+3. Cuando estés listo, haz clic en **" Tomar Foto"**
 4. La foto se guarda automáticamente en `fotos/foto_YYYYMMDD_HHMMSS.jpg`
 
 #### Paso 2: Reconocer Rostro
 
 5. Permanece (o vuelve) frente a la cámara
-6. Haz clic en **"🔍 Reconocer Rostro"**
+6. Haz clic en **" Reconocer Rostro"**
 7. El sistema analiza y muestra el resultado:
    -  **Verde**: "ACCESO CORRECTO" - Es la misma persona
    - **Rojo**: "NO ES LA MISMA PERSONA" - Rostro diferente
 
 #### Paso 3: Apagar Cámara (Opcional)
 
-8. Haz clic en **"⏹ Apagar Cámara"** para liberar recursos
+8. Haz clic en **" Apagar Cámara"** para liberar recursos
 
 ---
 
@@ -220,7 +220,7 @@ La aplicación utiliza un enfoque **híbrido** de reconocimiento facial:
 - Útil para estructura general del rostro
 - Método: Correlación de histogramas normalizados
 
-##### **B) Características ORB (40% de peso)** ⭐ *Principal*
+##### **B) Características ORB (40% de peso)**  *Principal*
 - Detecta puntos clave faciales (ojos, nariz, boca)
 - Compara 500 características distintivas
 - Método: ORB (Oriented FAST and Rotated BRIEF)
