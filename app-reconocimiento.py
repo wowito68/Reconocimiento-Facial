@@ -784,20 +784,18 @@ class AplicacionReconocimientoFacial:
         )
         self.btn_encender_reconocimiento.pack(side="left", padx=5)
         
-        self.btn_reconocer = tk.Button(
+        # Label informativo (reconocimiento automático)
+        status_label = tk.Label(
             botones,
-            text="RECONOCER ROSTRO",
-            command=self.reconocer_rostro,
-            bg="#a855f7",
+            text=" RECONOCIMIENTO\nAUTOMÁTICO",
+            bg="#8b5cf6",
             fg="white",
-            font=("Helvetica", 11, "bold"),
+            font=("Helvetica", 10, "bold"),
             width=20,
             height=2,
-            state="disabled",
-            relief="flat",
-            cursor="hand2"
+            relief="flat"
         )
-        self.btn_reconocer.pack(side="left", padx=5)
+        status_label.pack(side="left", padx=5)
         
         self.btn_apagar_reconocimiento = tk.Button(
             botones,
@@ -849,7 +847,7 @@ class AplicacionReconocimientoFacial:
             self.camera_thread_captura.start()
             
             # Esperar primer frame
-            time.sleep(0.5)
+            time.sleep(0.8)
             
             if not self.frame_queue_captura.empty():
                 print("✓ Thread de cámara iniciado")
@@ -1074,13 +1072,12 @@ class AplicacionReconocimientoFacial:
                 self.tracker_reconocimiento.reset()
                 
                 self.btn_encender_reconocimiento.config(state="disabled")
-                self.btn_reconocer.config(state="normal")
                 self.btn_apagar_reconocimiento.config(state="normal")
                 
                 self.label_resultado.config(
-                    text="Cámara lista - Presiona 'Reconocer Rostro'",
-                    bg="#120a1f",
-                    fg="#a78bfa"
+                    text=" RECONOCIMIENTO AUTOMÁTICO ACTIVO\n\nDetectando rostros...",
+                    bg="#8b5cf6",
+                    fg="white"
                 )
                 
                 self.actualizar_frame_reconocimiento()
@@ -1092,7 +1089,7 @@ class AplicacionReconocimientoFacial:
             self.apagar_camara_reconocimiento()
     
     def actualizar_frame_reconocimiento(self):
-        """Actualizar frame desde queue"""
+        """Actualizar frame con reconocimiento AUTOMÁTICO multi-usuario"""
         if not self.camara_reconocimiento_activa:
             return
         
@@ -1106,15 +1103,65 @@ class AplicacionReconocimientoFacial:
                 
                 self.frame_reconocimiento = frame.copy()
                 
-                detected_box = self.detectar_rostro_optimizado(frame)
-                smoothed_box = self.tracker_reconocimiento.update(detected_box)
+                # ========== RECONOCIMIENTO AUTOMÁTICO ==========
+                # Contador de frames (inicializar si no existe)
+                if not hasattr(self, '_recognition_frame_count'):
+                    self._recognition_frame_count = 0
+                    self.rostros_actuales = []
                 
-                state = STATE_DETECTING if smoothed_box is not None else STATE_IDLE
+                self._recognition_frame_count += 1
                 
-                frame_display = self.dibujar_box_profesional(
-                    frame.copy(), smoothed_box, state, self.recognized_user
-                )
+                # Procesar cada 3 frames (optimización: 60 FPS → 20 reconocimientos/seg)
+                if self._recognition_frame_count % 3 == 0:
+                    # Identificar TODOS los rostros en el frame
+                    rostros_identificados = self.identificar_rostros_en_frame(frame)
+                    self.rostros_actuales = rostros_identificados  # Cache
+                    
+                    # Log solo cuando hay cambios significativos
+                    if self._recognition_frame_count % 30 == 0:  # Cada ~0.5 seg
+                        if len(rostros_identificados) > 0:
+                            print(f"\n Reconocimiento automático:")
+                            for i, rostro in enumerate(rostros_identificados, 1):
+                                print(f"   [{i}] {rostro['nombre']} - "
+                                      f"dist: {rostro['distancia']:.3f} - "
+                                      f"conf: {rostro['confianza']*100:.1f}%")
                 
+                # Dibujar rostros identificados (usando cache)
+                frame_display = frame.copy()
+                
+                if hasattr(self, 'rostros_actuales') and len(self.rostros_actuales) > 0:
+                    # Dibujar etiquetas para cada rostro
+                    frame_display = self.dibujar_rostros_identificados(
+                        frame_display, 
+                        self.rostros_actuales
+                    )
+                    
+                    # Actualizar label de resultado
+                    conocidos = [r for r in self.rostros_actuales if r['estado'] == 'conocido']
+                    desconocidos = [r for r in self.rostros_actuales if r['estado'] == 'desconocido']
+                    
+                    if conocidos:
+                        nombres = ", ".join([r['nombre'] for r in conocidos])
+                        self.label_resultado.config(
+                            text=f"✓ DETECTADOS\n\n{nombres}\n{len(conocidos)} conocido(s), {len(desconocidos)} desconocido(s)",
+                            bg="#10b981",
+                            fg="white"
+                        )
+                    elif desconocidos:
+                        self.label_resultado.config(
+                            text=f"⚠️ ROSTRO(S) DESCONOCIDO(S)\n\n{len(desconocidos)} persona(s) no registrada(s)",
+                            bg="#f59e0b",
+                            fg="white"
+                        )
+                else:
+                    # Sin rostros
+                    self.label_resultado.config(
+                        text="SIN ROSTROS DETECTADOS\n\nPosiciónate frente a la cámara",
+                        bg="#6b7280",
+                        fg="white"
+                    )
+                
+                # Mostrar
                 frame_rgb = cv2.cvtColor(frame_display, cv2.COLOR_BGR2RGB)
                 frame_rgb = cv2.resize(frame_rgb, (700, 520))
                 
@@ -1128,12 +1175,138 @@ class AplicacionReconocimientoFacial:
                 pass
             
             if self.camara_reconocimiento_activa:
-                self.ventana.after(16, self.actualizar_frame_reconocimiento)
+                self.ventana.after(16, self.actualizar_frame_reconocimiento)  # 60 FPS
                 
         except Exception as e:
-            print(f"Error en actualizar_frame_reconocimiento: {e}")
+            print(f"⚠️ Error en actualizar_frame_reconocimiento: {e}")
+            import traceback
+            traceback.print_exc()
             if self.camara_reconocimiento_activa:
                 self.ventana.after(100, self.actualizar_frame_reconocimiento)
+    
+    # ========== RECONOCIMIENTO AUTOMÁTICO MULTI-USUARIO ==========
+    
+    def identificar_rostros_en_frame(self, frame):
+        """
+        Detecta e identifica TODOS los rostros en un frame automáticamente
+        
+        Returns:
+            List[Dict]: Lista de rostros identificados con sus datos
+        """
+        try:
+            frame_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+            
+            # Detectar TODAS las ubicaciones de rostros (model='hog' es más rápido)
+            face_locations = face_recognition.face_locations(frame_rgb, model='hog')
+            
+            if len(face_locations) == 0:
+                return []
+            
+            # Generar embeddings para TODOS los rostros detectados
+            face_encodings = face_recognition.face_encodings(frame_rgb, face_locations)
+            
+            resultados = []
+            
+            # Procesar cada rostro
+            for (top, right, bottom, left), encoding in zip(face_locations, face_encodings):
+                nombre = "Desconocido"
+                min_distance = float('inf')
+                best_user = None
+                
+                # Comparar con TODOS los usuarios registrados
+                for usuario in self.user_db.get_all_users():
+                    stored_emb = np.array(usuario['embedding'])
+                    
+                    # Validar embedding
+                    if len(stored_emb) != 128:
+                        continue
+                    
+                    # Calcular distancia
+                    distance = face_recognition.face_distance([stored_emb], encoding)[0]
+                    
+                    if distance < min_distance:
+                        min_distance = distance
+                        best_user = usuario
+                
+                # Clasificar según umbrales (3 niveles)
+                THRESHOLD_KNOWN = 0.5     # < 0.5 → Conocido (VERDE)
+                THRESHOLD_UNCERTAIN = 0.6  # 0.5-0.6 → Dudoso (AMARILLO)
+                # > 0.6 → Desconocido (ROJO)
+                
+                if min_distance < THRESHOLD_KNOWN and best_user:
+                    nombre = best_user['nombre']
+                    estado = 'conocido'
+                elif min_distance < THRESHOLD_UNCERTAIN and best_user:
+                    nombre = f"{best_user['nombre']}?"
+                    estado = 'dudoso'
+                else:
+                    nombre = "Desconocido"
+                    estado = 'desconocido'
+                
+                resultados.append({
+                    'box': (left, top, right - left, bottom - top),  # (x, y, w, h)
+                    'nombre': nombre,
+                    'distancia': min_distance,
+                    'confianza': (1 - min_distance) if min_distance < 1 else 0,
+                    'estado': estado
+                })
+            
+            return resultados
+            
+        except Exception as e:
+            print(f"⚠️ Error en identificación: {e}")
+            return []
+    
+    def dibujar_rostros_identificados(self, frame, rostros):
+        """Dibuja recuadros y etiquetas para cada rostro identificado - SIMPLE Y DIRECTO"""
+        
+        for rostro in rostros:
+            x, y, w, h = rostro['box']
+            nombre = rostro['nombre']
+            confianza = rostro['confianza']
+            estado = rostro['estado']
+            
+            # Color según estado
+            if estado == 'conocido':
+                color = (0, 255, 0)  # Verde BGR
+                label = f"{nombre.upper()} ({confianza*100:.1f}%)"
+            else:
+                color = (0, 0, 255)  # Rojo BGR
+                label = "DESCONOCIDO"
+            
+            # ========== DIBUJAR RECTÁNGULO DIRECTAMENTE ==========
+            # Grosor del rectángulo
+            thickness = 3
+            cv2.rectangle(frame, (x, y), (x + w, y + h), color, thickness)
+            
+            # ========== DIBUJAR TEXTO CON FONDO ==========
+            font = cv2.FONT_HERSHEY_DUPLEX
+            font_scale = 0.8
+            text_thickness = 2
+            
+            # Obtener tamaño del texto
+            (text_w, text_h), baseline = cv2.getTextSize(label, font, font_scale, text_thickness)
+            
+            # Posición del texto (arriba del rectángulo)
+            text_x = x
+            text_y = y - 10
+            
+            # Si está muy arriba, ponerlo abajo
+            if text_y - text_h - 10 < 0:
+                text_y = y + h + text_h + 10
+            
+            # Fondo del texto (rectángulo relleno)
+            cv2.rectangle(frame, 
+                         (text_x, text_y - text_h - 5), 
+                         (text_x + text_w + 10, text_y + 5),
+                         color, -1)  # -1 = relleno
+            
+            # Texto en blanco sobre el fondo
+            cv2.putText(frame, label, 
+                       (text_x + 5, text_y), 
+                       font, font_scale, (255, 255, 255), text_thickness)
+        
+        return frame
     
     def reconocer_rostro(self):
         """Reconocer rostro con embeddings REALES y comparación de distancia"""
@@ -1290,7 +1463,6 @@ class AplicacionReconocimientoFacial:
         )
         
         self.btn_encender_reconocimiento.config(state="normal")
-        self.btn_reconocer.config(state="disabled")
         self.btn_apagar_reconocimiento.config(state="disabled")
         
         self.label_resultado.config(
