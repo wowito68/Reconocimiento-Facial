@@ -1,4 +1,4 @@
-# 📷 Aplicación de Reconocimiento Facial
+#  Aplicación de Reconocimiento Facial
 
 Aplicación de escritorio desarrollada en Python con interfaz gráfica (Tkinter) para captura y reconocimiento facial utilizando visión por computadora.
 
@@ -8,7 +8,7 @@ Aplicación de escritorio desarrollada en Python con interfaz gráfica (Tkinter)
 
 ---
 
-## 📋 Tabla de Contenidos
+##  Tabla de Contenidos
 
 - [Características](#-características)
 - [Requisitos del Sistema](#-requisitos-del-sistema)
@@ -22,29 +22,29 @@ Aplicación de escritorio desarrollada en Python con interfaz gráfica (Tkinter)
 
 ---
 
-## ✨ Características
+##  Características
 
 ### Apartado 1: Captura de Foto
-- ✅ Transmisión en vivo de la cámara web
-- ✅ Captura de fotografías con timestamp automático
-- ✅ Almacenamiento organizado en carpeta `fotos/`
-- ✅ Control de encendido/apagado de cámara
+-  Transmisión en vivo de la cámara web
+-  Captura de fotografías con timestamp automático
+-  Almacenamiento organizado en carpeta `fotos/`
+-  Control de encendido/apagado de cámara
 
 ### Apartado 2: Reconocimiento Facial
-- ✅ Detección automática de rostros (Haar Cascades)
-- ✅ Comparación multi-métrica (3 algoritmos combinados)
-- ✅ Indicadores visuales (verde/rojo) de resultado
-- ✅ Mensajes descriptivos del análisis
+-  Detección automática de rostros (Haar Cascades)
+-  Comparación multi-métrica (3 algoritmos combinados)
+-  Indicadores visuales (verde/rojo) de resultado
+-  Mensajes descriptivos del análisis
 
 ### Características Técnicas
-- 🔒 Manejo robusto de errores (sin cámara, sin foto, etc.)
-- 🎯 Actualización no bloqueante de la interfaz
-- 📊 Sistema de puntuación con 3 métricas combinadas
-- 🖼️ Interfaz gráfica intuitiva y moderna
+-  Manejo robusto de errores (sin cámara, sin foto, etc.)
+-  Actualización no bloqueante de la interfaz
+-  Sistema de puntuación con 3 métricas combinadas
+-  Interfaz gráfica intuitiva y moderna
 
 ---
 
-## 💻 Requisitos del Sistema
+##  Requisitos del Sistema
 
 ### Sistema Operativo
 - **Linux** (Ubuntu, Debian, Fedora, etc.)
@@ -65,7 +65,7 @@ Aplicación de escritorio desarrollada en Python con interfaz gráfica (Tkinter)
 
 ---
 
-## 🚀 Instalación Rápida
+##  Instalación Rápida
 
 ### Opción 1: Script Automático (Recomendado)
 
@@ -91,7 +91,7 @@ chmod +x setup.sh && ./setup.sh && ./run.sh
 
 ---
 
-## 🔧 Instalación Manual
+##  Instalación Manual
 
 Si prefieres instalar paso a paso:
 
@@ -151,7 +151,7 @@ python app-reconocimiento.py
 
 ---
 
-## 📖 Uso de la Aplicación
+##  Uso de la Aplicación
 
 ### Interfaz de Usuario
 
@@ -167,13 +167,13 @@ La aplicación tiene dos secciones principales:
 │ │      [Vista de cámara en vivo]          │     │
 │ │                                         │     │
 │ └─────────────────────────────────────────┘     │
-│  [▶ Encender] [📷 Tomar Foto] [⏹ Apagar]       │
+│  [ Encender] [ Tomar Foto] [ Apagar]       │
 ├─────────────────────────────────────────────────┤
 │ APARTADO 2 - Reconocimiento Facial              │
 │                                                 │
 │       [Resultado del reconocimiento]            │
 │                                                 │
-│           [🔍 Reconocer Rostro]                 │
+│           [ Reconocer Rostro]                 │
 └─────────────────────────────────────────────────┘
 ```
 
@@ -191,8 +191,8 @@ La aplicación tiene dos secciones principales:
 5. Permanece (o vuelve) frente a la cámara
 6. Haz clic en **"🔍 Reconocer Rostro"**
 7. El sistema analiza y muestra el resultado:
-   - ✅ **Verde**: "ACCESO CORRECTO" - Es la misma persona
-   - ❌ **Rojo**: "NO ES LA MISMA PERSONA" - Rostro diferente
+   -  **Verde**: "ACCESO CORRECTO" - Es la misma persona
+   - **Rojo**: "NO ES LA MISMA PERSONA" - Rostro diferente
 
 #### Paso 3: Apagar Cámara (Opcional)
 
@@ -200,20 +200,20 @@ La aplicación tiene dos secciones principales:
 
 ---
 
-## 🧠 Cómo Funciona el Reconocimiento
+##  Cómo Funciona el Reconocimiento
 
 ### Sistema Multi-Métrica de 3 Capas
 
 La aplicación utiliza un enfoque **híbrido** de reconocimiento facial:
 
-#### 1️⃣ Detección de Rostros (Haar Cascades)
+####  Detección de Rostros (Haar Cascades)
 ```
 - Localiza automáticamente el rostro en la imagen
 - Extrae SOLO la región facial (ignora fondo)
 - Algoritmo: Viola-Jones Cascade Classifier
 ```
 
-#### 2️⃣ Comparación Multi-Métrica
+####  Comparación Multi-Métrica
 
 ##### **A) Histograma Facial (30% de peso)**
 - Compara distribución de intensidades de luz/sombra
@@ -230,7 +230,7 @@ La aplicación utiliza un enfoque **híbrido** de reconocimiento facial:
 - Normalización por histograma ecualizador
 - Método: Diferencia absoluta normalizada
 
-#### 3️⃣ Decisión Final
+####  Decisión Final
 
 ```python
 Puntuación = (Histograma × 0.3) + (ORB × 0.4) + (Similitud × 0.3)
@@ -259,7 +259,7 @@ Análisis facial:
 
 ---
 
-## 🏗️ Arquitectura Técnica
+##  Arquitectura Técnica
 
 ### Estructura del Proyecto
 
@@ -323,7 +323,7 @@ Reconocimiento Facial/
 
 ---
 
-## 🔍 Solución de Problemas
+##  Solución de Problemas
 
 ### Problema: "No se pudo acceder a la cámara"
 
@@ -400,7 +400,7 @@ umbral_reconocimiento = 0.45
 
 ---
 
-## ❓ Preguntas Frecuentes
+##  Preguntas Frecuentes
 
 ### ¿Necesito estar conectado a internet?
 **No.** Toda la aplicación se ejecuta localmente.
@@ -429,17 +429,7 @@ Sí, pero puede ser lento. Requiere Python 3.7+ y cámara USB compatible.
 
 ---
 
-## 📊 Comparación de Métodos
-
-| Método | Precisión | Velocidad | Requisitos |
-|--------|-----------|-----------|------------|
-| **Haar + Multi-Métrica** (actual) | ⭐⭐⭐⭐ (80-90%) | ⭐⭐⭐⭐⭐ Rápido | Solo OpenCV |
-| **face_recognition** (opcional) | ⭐⭐⭐⭐⭐ (95%+) | ⭐⭐⭐ Moderado | dlib + CMake |
-| **Deep Learning** (no incluido) | ⭐⭐⭐⭐⭐ (99%+) | ⭐⭐ Lento | GPU + TensorFlow |
-
----
-
-## 🤝 Contribuciones
+##  Contribuciones
 
 ¿Encontraste un bug? ¿Tienes una sugerencia?
 - Reporta issues
@@ -448,19 +438,19 @@ Sí, pero puede ser lento. Requiere Python 3.7+ y cámara USB compatible.
 
 ---
 
-## 📄 Licencia
+##  Licencia
 
 Este proyecto está bajo licencia MIT. Puedes usarlo, modificarlo y distribuirlo libremente.
 
 ---
 
-## 👨‍💻 Autor
+##  Autor
 
 Proyecto desarrollado como entregable de laboratorio.
 
 ---
 
-## 🎓 Créditos
+##  Créditos
 
 **Tecnologías utilizadas:**
 - [OpenCV](https://opencv.org/) - Biblioteca de visión por computadora
@@ -475,14 +465,3 @@ Proyecto desarrollado como entregable de laboratorio.
 
 ---
 
-## 📞 Soporte
-
-Si tienes problemas con la instalación o uso:
-
-1. Revisa la sección [Solución de Problemas](#-solución-de-problemas)
-2. Verifica que cumples los [Requisitos del Sistema](#-requisitos-del-sistema)
-3. Ejecuta el script de instalación automática: `./setup.sh`
-
----
-
-**¡Gracias por usar esta aplicación de Reconocimiento Facial!** 🎉
