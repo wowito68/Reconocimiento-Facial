@@ -1,0 +1,157 @@
+╔══════════════════════════════════════════════════════════════╗
+║  🚀 GUÍA RÁPIDA - RECONOCIMIENTO FACIAL                      ║
+║  Proyecto de Laboratorio                                     ║
+╚══════════════════════════════════════════════════════════════╝
+
+📦 ARCHIVOS DEL PROYECTO
+════════════════════════════════════════════════════════════════
+
+├── app-reconocimiento.py    → Aplicación principal (Python)
+├── requirements.txt          → Dependencias de Python
+├── setup.sh                  → Script de instalación automática
+├── run.sh                    → Script de ejecución rápida
+├── README.md                 → Manual completo (léeme primero)
+├── INSTALACION_RAPIDA.txt    → Este archivo
+└── fotos/                    → Carpeta de fotos (auto-creada)
+
+
+⚡ INSTALACIÓN RÁPIDA (3 comandos)
+════════════════════════════════════════════════════════════════
+
+1️⃣  Da permisos al script:
+   chmod +x setup.sh
+
+2️⃣  Ejecuta la instalación:
+   ./setup.sh
+
+3️⃣  Ejecuta la aplicación:
+   ./run.sh
+
+
+📋 REQUISITOS PREVIOS
+════════════════════════════════════════════════════════════════
+
+✓ Python 3.7 o superior
+✓ pip (gestor de paquetes)
+✓ Cámara web (USB o integrada)
+✓ Sistema: Linux, Windows, macOS
+
+
+🔧 INSTALACIÓN MANUAL (si prefieres control total)
+════════════════════════════════════════════════════════════════
+
+Paso 1: Crear entorno virtual
+   python3 -m venv .venv
+
+Paso 2: Activar entorno
+   source .venv/bin/activate        # Linux/macOS
+   .venv\Scripts\activate           # Windows
+
+Paso 3: Instalar dependencias
+   pip install -r requirements.txt
+
+Paso 4: Ejecutar
+   python app-reconocimiento.py
+
+
+💡 USO DE LA APLICACIÓN
+════════════════════════════════════════════════════════════════
+
+APARTADO 1 - Captura de Foto:
+  1. Click en "▶ Encender Cámara"
+  2. Posiciónate frente a la cámara
+  3. Click en "📷 Tomar Foto"
+  4. La foto se guarda automáticamente
+
+APARTADO 2 - Reconocimiento:
+  5. Mantente frente a la cámara
+  6. Click en "🔍 Reconocer Rostro"
+  7. Ver resultado:
+     ✅ Verde  = Acceso correcto (misma persona)
+     ❌ Rojo  = Acceso denegado (persona diferente)
+
+
+🔍 TECNOLOGÍA USADA
+════════════════════════════════════════════════════════════════
+
+• Detección de rostros: Haar Cascades (OpenCV)
+• Comparación multi-métrica:
+  - Histogramas faciales (30%)
+  - Características ORB (40%)
+  - Similitud estructural (30%)
+• Umbral de aceptación: 55%
+
+
+❓ PROBLEMAS COMUNES
+════════════════════════════════════════════════════════════════
+
+❌ "No se pudo acceder a la cámara"
+   → Verifica que la cámara esté conectada
+   → Cierra otras apps que usen la cámara
+
+❌ "ModuleNotFoundError: No module named 'cv2'"
+   → Ejecuta: pip install opencv-python
+   → O ejecuta de nuevo: ./setup.sh
+
+❌ "No se detectó ningún rostro"
+   → Mejora la iluminación
+   → Acércate más a la cámara (30-60 cm)
+   → Mira directamente a la cámara
+
+
+📊 ESTRUCTURA DE CARPETAS
+════════════════════════════════════════════════════════════════
+
+Reconocimiento Facial/
+├── app-reconocimiento.py       # Código principal
+├── requirements.txt            # Dependencias
+├── setup.sh                    # Instalador automático
+├── run.sh                      # Ejecutor rápido
+├── README.md                   # Manual completo
+├── .gitignore                  # Exclusiones de Git
+├── fotos/                      # Fotos capturadas
+│   ├── foto_20251202_101530.jpg
+│   └── foto_20251202_102045.jpg
+└── .venv/                      # Entorno virtual (auto-creado)
+
+
+🎓 COMPARTIR CON COMPAÑEROS
+════════════════════════════════════════════════════════════════
+
+Opción 1: Comprime todo el proyecto
+   tar -czf reconocimiento-facial.tar.gz .
+
+Opción 2: Usa Git
+   git init
+   git add .
+   git commit -m "Proyecto de reconocimiento facial"
+   git remote add origin <tu-repositorio>
+   git push
+
+Opción 3: Copia la carpeta completa
+   cp -r "Reconocimiento Facial" /ruta/destino/
+
+
+📚 MÁS INFORMACIÓN
+════════════════════════════════════════════════════════════════
+
+Para documentación completa, lee: README.md
+Para código fuente comentado, revisa: app-reconocimiento.py
+
+
+✨ TIPS PRO
+════════════════════════════════════════════════════════════════
+
+• Usa buena iluminación frontal para mejores resultados
+• La última foto tomada es la que se usa como referencia
+• Las fotos se guardan con timestamp único
+• Puedes ajustar el umbral de reconocimiento en el código
+• Todo funciona offline (sin internet)
+
+
+🎉 ¡LISTO PARA USAR!
+════════════════════════════════════════════════════════════════
+
+Ejecuta:  ./run.sh
+
+¡Disfruta tu aplicación de reconocimiento facial! 🚀

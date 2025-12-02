@@ -1,0 +1,20 @@
+# Dependencias del Proyecto de Reconocimiento Facial
+# Python 3.7+
+
+# Procesamiento de imágenes y visión por computadora
+opencv-python==4.12.0.88
+
+# Interfaz gráfica (incluido en Python estándar, pero por referencia)
+# tkinter - viene con Python
+
+# Procesamiento de imágenes
+Pillow==12.0.0
+
+# Computación numérica
+numpy>=2.0.0,<2.3.0
+
+# Opcional: Reconocimiento facial avanzado (requiere compiladores C++)
+# Descomenta las siguientes líneas si deseas usar face_recognition
+# Nota: requiere CMake y dlib (puede ser complicado de instalar)
+# dlib>=19.7
+# face_recognition>=1.3.0
