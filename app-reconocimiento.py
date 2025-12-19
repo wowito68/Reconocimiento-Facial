@@ -1,7 +1,4 @@
-"""
-Sistema de Reconocimiento Facial Profesional
-Versión SEGURA con Embeddings Reales (128D)
-"""
+
 
 import tkinter as tk
 from tkinter import ttk, messagebox, simpledialog
@@ -29,7 +26,6 @@ print("  - Precisión >99%")
 print("="*60)
 
 
-# ========== BOX STATES ==========
 STATE_IDLE = {'color': (128, 128, 128), 'label': 'SIN ROSTRO'}
 STATE_DETECTING = {'color': (0, 255, 0), 'label': 'DETECTANDO...'}
 STATE_RECOGNIZING = {'color': (255, 165, 0), 'label': 'VERIFICANDO...'}
@@ -98,7 +94,7 @@ class UserDatabase:
                     self.usuarios = data.get('usuarios', [])
                 print(f"✓ Cargados {len(self.usuarios)} usuarios")
             except Exception as e:
-                print(f"⚠️ Error cargando DB: {e}")
+                print(f" Error cargando DB: {e}")
                 self.usuarios = []
         else:
             self.usuarios = []
@@ -138,11 +134,9 @@ class UserDatabase:
         
         for usuario in self.usuarios:
             user_emb = np.array(usuario['embedding'])
-            # Calcular similitud (puntuación promedio)
             score = np.mean(user_emb) if isinstance(user_emb, np.ndarray) else 0
             
-            # Por ahora usamos score directo, en implementación real
-            # compararíamos embeddings vectoriales
+
             if score >= threshold and score > best_score:
                 best_score = score
                 best_match = usuario
@@ -551,7 +545,7 @@ class AplicacionReconocimientoFacial:
         self.stop_event_reconocimiento = threading.Event()
         
         # ========== ESTADO COMPARTIDO ==========
-        self.fuente_camara = "http://192.168.0.8:8080/video"
+        self.fuente_camara = "http://10.42.0.252:8080/video"
         self.ultima_foto_guardada = None
         self.current_box_state = STATE_IDLE
         self.recognized_user = None
@@ -566,7 +560,7 @@ class AplicacionReconocimientoFacial:
         
         # ========== Cache de clasificador ==========
         cascade_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 
-                                   'haarcascade_frontalface_default.xml')
+                                'haarcascade_frontalface_default.xml')
         if not os.path.exists(cascade_path):
             cascade_path = cv2.data.haarcascades + 'haarcascade_frontalface_default.xml'
         
